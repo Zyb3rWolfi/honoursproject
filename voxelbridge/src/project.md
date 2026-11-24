@@ -1,0 +1,1 @@
+Overall project aims To develop a specialized 3D application that simplifies the early stages of level design. The goal is to provide a dedicated workspace for "whiteboxing," allowing for rapid spatial iteration without the complexity or overhead of general-purpose game engines. Discussed with David Parker

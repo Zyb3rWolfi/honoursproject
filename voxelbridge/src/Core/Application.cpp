@@ -11,6 +11,9 @@
 #include <stdexcept>
 
 #include "../Editor/Picking.h"
+#include "../Tools/AddTool.h"
+#include "../Tools/BoxTool.h"
+#include "../Tools/SubtractTool.h"
 
 Application::Application() : m_Window(WindowConfig{}) {
     if (!m_Gui.Init(m_Window.Handle(), "#version 330"))
@@ -18,6 +21,10 @@ Application::Application() : m_Window(WindowConfig{}) {
 
     // Seed one 1x1x1 voxel so the voxel pipeline is visible before editing is added.
     m_World.SetVoxel(0, 0, 0, 1);
+
+    m_Tools.Register<AddTool>();
+    m_Tools.Register<SubtractTool>();
+    m_Tools.Register<BoxTool>();
 }
 
 void Application::Run() {
@@ -85,19 +92,16 @@ void Application::OnUpdate(float dt) {
     m_Pick = m_Picking.Pick(m_World, m_ray, 100.0f);
 
     const bool leftDown = m_Window.IsMouseButtonDown(GLFW_MOUSE_BUTTON_LEFT);
-    const bool leftPressed = leftDown && !m_WasLeftDown;
 
+    m_ToolInput.leftPressed = leftDown && !m_WasLeftDown;
+    m_ToolInput.leftReleased = !leftDown && m_WasLeftDown;
+    m_ToolInput.leftDown = leftDown;
+    m_ToolInput.canInteract = !io.WantCaptureMouse && !looking;
     m_WasLeftDown = leftDown;
-    const bool canInteract = !io.WantCaptureMouse && !looking;
 
-    if (canInteract && leftPressed && m_Pick.hit) {
-        if (m_CurrentTool == Tool::Add) {
-            const glm::ivec3 c = m_Pick.PlaceCell();
-            m_World.SetVoxel(c.x, c.y, c.z,1);
-        } else if (m_Pick.solid) {
-            m_World.SetVoxel(m_Pick.voxel.x, m_Pick.voxel.y, m_Pick.voxel.z, AIR);
-        }
-    }
+    if (!io.WantCaptureKeyboard) m_Tools.HandleShortcuts(m_Window);
+    ToolContext context{m_World, m_Pick, m_ToolInput, 0.0f};
+    m_Tools.OnUpdate(context);
 }
 
 
@@ -131,13 +135,14 @@ void Application::OnRender() {
         m_Renderer.SubmitLines(m_grid);
     }
 
-    if (m_ShowHit && m_Pick.hit && !m_WasLooking) {
-        const bool add = (m_CurrentTool == Tool::Add);
-        if (add || m_Pick.solid) {
-            const glm::ivec3 cell = add ? m_Pick.PlaceCell() : m_Pick.voxel;
-            const glm::mat4 model = glm::translate(glm::mat4(1.0f), glm::vec3(cell.x, cell.y + 0.01f, cell.z));
-            m_Renderer.SubmitLines(m_highlighted, model);
-        }
+    ToolContext ctx{m_World, m_Pick, m_ToolInput, 0.0f};
+    ToolPreview p = m_Tools.GetPreview(ctx);
+
+    if (m_ShowHit && p.visible && !m_WasLooking) {
+        glm::vec3 size = glm::vec3(p.max - p.min + 1);
+        glm::mat4 model = glm::translate(glm::mat4(1.0f), glm::vec3(p.min) + glm::vec3(0, 0.01f, 0));
+        model = glm::scale(model, size);
+        m_Renderer.SubmitLines(m_highlighted, model);
     }
 }
 
@@ -146,6 +151,8 @@ void Application::OnImGui() {
     for (const auto& [coord, chunk] : m_World.Chunks()) {
         totalVoxels += static_cast<std::size_t>(chunk.FilledCount());
     }
+
+    m_Tools.OnImGui();
     if (m_ShowDemoWindow) {
         ImGui::Begin("Debug Menu", &m_ShowDemoWindow);
         ImGui::Text("Application average %.1f FPS", ImGui::GetIO().Framerate);
@@ -173,15 +180,5 @@ void Application::OnImGui() {
         ImGui::End();
     }
 
-    ImGui::Begin("Tools");
-    ImGui::SetWindowSize(ImVec2(200, 100), ImGuiCond_FirstUseEver);
-    ImGui:ImGui::Text("Current Tool: %s", m_CurrentTool == Tool::Add ? "Add" : "Subtract");
-    if (ImGui::Button("Add")) {
-        m_CurrentTool = Tool::Add;
 
-    }
-    if (ImGui::Button("Subtract")) {
-        m_CurrentTool = Tool::Subtract;
-    }
-    ImGui::End();
 }

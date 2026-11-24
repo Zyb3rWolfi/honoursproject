@@ -41,6 +41,12 @@ add_executable(VoxelBridge src/main.cpp
         src/Voxel/Mesher.cpp
         src/Voxel/Mesher.h
         src/Editor/PickResult.h
+        src/Tools/Toolscontext.h
+        src/Tools/Tool.h
+        src/Tools/AddTool.h
+        src/Tools/SubtractTool.h
+        src/Tools/ToolManager.h
+        src/Tools/BoxTool.h
 )
 
 target_link_libraries(VoxelBridge PRIVATE

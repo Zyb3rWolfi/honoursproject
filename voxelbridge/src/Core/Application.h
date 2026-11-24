@@ -18,6 +18,7 @@
 #include "../Gfx/Camera.h"
 #include "../Gfx/Mesh.h"
 #include "../Gfx/Renderer.h"
+#include "../Tools/ToolManager.h"
 
 class Application {
 public:
@@ -33,6 +34,9 @@ private:
     void OnUpdate(float dt);
     void OnRender();
     void OnImGui();
+
+    ToolManager m_Tools;
+    ToolInput m_ToolInput;
 
     // Declaration order = construction order; destruction runs in reverse.
     // Anything that owns GL objects must come AFTER m_Window so it is
