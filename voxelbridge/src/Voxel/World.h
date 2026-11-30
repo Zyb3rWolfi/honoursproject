@@ -18,7 +18,8 @@ public:
     using ChunkMap = std::unordered_map<ChunkCoord, Chunk>;
 
     VoxelId GetVoxel(int wx, int wy, int wz) const;
-    bool SetVoxel(int wx, int wy, int wz, VoxelId id);
+    ShapeState GetShape(int wx, int wy, int wz) const;
+    bool SetVoxel(int wx, int wy, int wz, VoxelId id, ShapeState shape);
 
     // Returns a pointer to the chunk at the given coordinates, or nullptr if it doesn't exist.
     Chunk* GetChunk(const ChunkCoord& c);
@@ -27,6 +28,8 @@ public:
     std::vector<ChunkCoord> DirtyChunks() const;
     std::size_t ChunkCount() const { return m_Chunks.size(); }
     const ChunkMap& Chunks() const { return m_Chunks; }
+
+
 private:
     ChunkMap m_Chunks;
 };

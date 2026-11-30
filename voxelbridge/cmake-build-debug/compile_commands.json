@@ -61,12 +61,6 @@
 },
 {
   "directory": "C:/Users/anton/CLionProjects/voxelbridge/cmake-build-debug",
-  "command": "C:\\PROGRA~1\\MIB055~1\\18\\PROFES~1\\VC\\Tools\\MSVC\\1451~1.362\\bin\\Hostx64\\x64\\cl.exe  /nologo /TP -DGLFW_DLL -D_MBCS -external:IC:\\Users\\anton\\CLionProjects\\voxelbridge\\vcpkg\\installed\\x64-windows\\include -external:W0 /DWIN32 /D_WINDOWS /EHsc /Ob0 /Od -std:c++20 -MDd -RTC1 -Zi @CMakeFiles\\VoxelBridge.dir\\src\\Voxel\\Voxeltests.cpp.obj.modmap /FoCMakeFiles\\VoxelBridge.dir\\src\\Voxel\\Voxeltests.cpp.obj /FdCMakeFiles\\VoxelBridge.dir\\ /FS -c C:\\Users\\anton\\CLionProjects\\voxelbridge\\src\\Voxel\\Voxeltests.cpp",
-  "file": "C:/Users/anton/CLionProjects/voxelbridge/src/Voxel/Voxeltests.cpp",
-  "output": "C:/Users/anton/CLionProjects/voxelbridge/cmake-build-debug/CMakeFiles/VoxelBridge.dir/src/Voxel/Voxeltests.cpp.obj"
-},
-{
-  "directory": "C:/Users/anton/CLionProjects/voxelbridge/cmake-build-debug",
   "command": "C:\\PROGRA~1\\MIB055~1\\18\\PROFES~1\\VC\\Tools\\MSVC\\1451~1.362\\bin\\Hostx64\\x64\\cl.exe  /nologo /TP -DGLFW_DLL -D_MBCS -external:IC:\\Users\\anton\\CLionProjects\\voxelbridge\\vcpkg\\installed\\x64-windows\\include -external:W0 /DWIN32 /D_WINDOWS /EHsc /Ob0 /Od -std:c++20 -MDd -RTC1 -Zi @CMakeFiles\\VoxelBridge.dir\\src\\Voxel\\Mesher.cpp.obj.modmap /FoCMakeFiles\\VoxelBridge.dir\\src\\Voxel\\Mesher.cpp.obj /FdCMakeFiles\\VoxelBridge.dir\\ /FS -c C:\\Users\\anton\\CLionProjects\\voxelbridge\\src\\Voxel\\Mesher.cpp",
   "file": "C:/Users/anton/CLionProjects/voxelbridge/src/Voxel/Mesher.cpp",
   "output": "C:/Users/anton/CLionProjects/voxelbridge/cmake-build-debug/CMakeFiles/VoxelBridge.dir/src/Voxel/Mesher.cpp.obj"

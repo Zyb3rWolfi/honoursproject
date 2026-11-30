@@ -36,8 +36,6 @@ add_executable(VoxelBridge src/main.cpp
         src/Voxel/World.cpp
         src/Voxel/World.h
         src/Voxel/Coordinates.h
-        src/Voxel/Voxeltests.cpp
-        src/Voxel/Voxeltests.h
         src/Voxel/Mesher.cpp
         src/Voxel/Mesher.h
         src/Editor/PickResult.h
@@ -47,6 +45,7 @@ add_executable(VoxelBridge src/main.cpp
         src/Tools/SubtractTool.h
         src/Tools/ToolManager.h
         src/Tools/BoxTool.h
+        src/Tools/ButtonHelper.h
 )
 
 target_link_libraries(VoxelBridge PRIVATE

@@ -20,7 +20,13 @@ Application::Application() : m_Window(WindowConfig{}) {
         throw std::runtime_error("Failed to initialize ImGui");
 
     // Seed one 1x1x1 voxel so the voxel pipeline is visible before editing is added.
-    m_World.SetVoxel(0, 0, 0, 1);
+    m_World.SetVoxel(0, 0, 0, 1, ShapeState{VoxelShape::CUBE, 2});
+    ShapeState c = m_World.GetShape(0,1,0);
+
+    for (std::size_t i = 0; i < m_ghosts.size(); ++i) {
+        const MeshData data = m_Mesher.BuildShapeMesh(static_cast<VoxelShape>(i), glm::vec3(0.7f));
+        m_ghosts[i].SetData(data.vertices, data.indices);
+    }
 
     m_Tools.Register<AddTool>();
     m_Tools.Register<SubtractTool>();
@@ -100,6 +106,11 @@ void Application::OnUpdate(float dt) {
     m_WasLeftDown = leftDown;
 
     if (!io.WantCaptureKeyboard) m_Tools.HandleShortcuts(m_Window);
+
+    const bool rotateDown = m_Window.IsKeyDown(GLFW_KEY_R);
+    m_ToolInput.rotatePressed = rotateDown && !m_WasRotateDown && !io.WantCaptureKeyboard;
+    m_WasRotateDown = rotateDown;
+
     ToolContext context{m_World, m_Pick, m_ToolInput, 0.0f};
     m_Tools.OnUpdate(context);
 }
@@ -139,7 +150,15 @@ void Application::OnRender() {
     ToolPreview p = m_Tools.GetPreview(ctx);
 
     if (m_ShowHit && p.visible && !m_WasLooking) {
-        glm::vec3 size = glm::vec3(p.max - p.min + 1);
+        const glm::vec3 size = glm::vec3(p.max - p.min + 1);
+
+        // Rotate about the cell centre; grow slightly on all sides to avoid z-fighting.
+        glm::mat4 ghost = glm::translate(glm::mat4(1.0f), glm::vec3(p.min) + size * 0.5f);
+        ghost = glm::scale(ghost, size * 1.002f);
+        ghost = glm::rotate(ghost, glm::radians(90.0f * static_cast<float>(p.shape.rotation)), glm::vec3(0, 1, 0));
+        ghost = glm::translate(ghost, glm::vec3(-0.5f));
+        m_Renderer.SubmitGhosts(m_ghosts[static_cast<std::size_t>(p.shape.shape)], ghost, 0.25f);
+
         glm::mat4 model = glm::translate(glm::mat4(1.0f), glm::vec3(p.min) + glm::vec3(0, 0.01f, 0));
         model = glm::scale(model, size);
         m_Renderer.SubmitLines(m_highlighted, model);

@@ -22,7 +22,7 @@ public:
             for (int x = mn.x; x <= mx.x; ++x)
                 for (int y = mn.y; y <= mx.y; ++y)
                     for (int z = mn.z; z <= mx.z; ++z)
-                        ctx.world.SetVoxel(x, y, z, AIR);
+                        ctx.world.SetVoxel(x, y, z, AIR, ShapeState{});
             m_Dragging = false;
         }
 

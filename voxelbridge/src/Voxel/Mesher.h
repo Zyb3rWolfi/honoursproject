@@ -18,6 +18,9 @@ struct MeshData {
 class Mesher {
 public:
     MeshData BuildChunkMesh(const World& world, ChunkCoord coord) const;
+
+    // A single shape filling the unit cell (0,0,0)-(1,1,1), with every face included.
+    MeshData BuildShapeMesh(VoxelShape shape, const glm::vec3& color) const;
 };
 
 

@@ -9,6 +9,8 @@
 #include <memory>
 #include <vector>
 
+#include "GLFW/glfw3.h"
+
 class ToolManager {
 public:
     template <typename T, typename... Args>
@@ -32,6 +34,8 @@ public:
             if (t->ShortcutKey() != 0 && window.IsKeyDown(t->ShortcutKey())) {
                 SetActive(t.get());
             }
+
+
     }
 
     void OnUpdate(ToolContext& context) {

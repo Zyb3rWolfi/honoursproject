@@ -15,9 +15,8 @@ VoxelId World::GetVoxel(int wx, int wy, int wz) const {
     return it->second.Get(loc.lx, loc.ly, loc.lz);
 }
 
-bool World::SetVoxel(int wx, int wy, int wz, VoxelId id) {
+bool World::SetVoxel(int wx, int wy, int wz, VoxelId id, ShapeState shape) {
     const VoxelLocation loc = WorldToVoxelLocation(wx, wy, wz);
-
     auto it = m_Chunks.find(loc.chunk);
     if (it == m_Chunks.end()) {
         if (id == AIR) {
@@ -26,7 +25,7 @@ bool World::SetVoxel(int wx, int wy, int wz, VoxelId id) {
         it = m_Chunks.emplace(loc.chunk, Chunk()).first;
     }
 
-    const bool changed = it->second.Set(loc.lx, loc.ly, loc.lz, id);
+    const bool changed = it->second.Set(loc.lx, loc.ly, loc.lz, id, shape);
     if (!changed) {
         return false;
     }
@@ -74,5 +73,15 @@ std::vector<ChunkCoord> World::DirtyChunks() const {
             result.push_back(coord);
     }
     return result;
+}
+
+ShapeState World::GetShape(int wx, int wy, int wz) const {
+    const VoxelLocation loc = WorldToVoxelLocation(wx, wy, wz);
+
+    const auto it = m_Chunks.find(loc.chunk);
+    if (it == m_Chunks.end()) {
+        return ShapeState{};
+    }
+    return it->second.GetShape(loc.lx, loc.ly, loc.lz);
 }
 

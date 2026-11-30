@@ -4,6 +4,16 @@
 
 #include "Mesher.h"
 
+#include <span>
+
+enum class Side : std::uint32_t {PX, NX, PY, NY, PZ, NZ , Inner};
+
+struct ShapePoly {
+    Side side;
+    int count;
+    glm::vec3 v[4];
+};
+
 struct Face {
     int       nx, ny, nz;   // normal, which is also the direction of the neighbour to test
     glm::vec3 origin;
@@ -11,14 +21,24 @@ struct Face {
     glm::vec3 v;
 };
 
-const Face FACES[6] = {
-    // normal        origin           u                 v
-    {  1,  0,  0, {1, 0, 1}, { 0, 0, -1}, {0, 1,  0} },   // +X
-    { -1,  0,  0, {0, 0, 0}, { 0, 0,  1}, {0, 1,  0} },   // -X
-    {  0,  1,  0, {0, 1, 1}, { 1, 0,  0}, {0, 0, -1} },   // +Y
-    {  0, -1,  0, {0, 0, 0}, { 1, 0,  0}, {0, 0,  1} },   // -Y
-    {  0,  0,  1, {0, 0, 1}, { 1, 0,  0}, {0, 1,  0} },   // +Z
-    {  0,  0, -1, {1, 0, 0}, {-1, 0,  0}, {0, 1,  0} },   // -Z
+
+
+
+const ShapePoly CUBE_POLYS[] = {
+    { Side::PX, 4, {{1,0,1},{1,0,0},{1,1,0},{1,1,1}} },
+    { Side::NX, 4, {{0,0,0},{0,0,1},{0,1,1},{0,1,0}} },
+    { Side::PY, 4, {{0,1,1},{1,1,1},{1,1,0},{0,1,0}} },
+    { Side::NY, 4, {{0,0,0},{1,0,0},{1,0,1},{0,0,1}} },
+    { Side::PZ, 4, {{0,0,1},{1,0,1},{1,1,1},{0,1,1}} },
+    { Side::NZ, 4, {{1,0,0},{0,0,0},{0,1,0},{1,1,0}} },
+};
+
+const ShapePoly SLOPE_POLYS[] = {
+    { Side::NY,    4, {{0,0,0},{1,0,0},{1,0,1},{0,0,1}} },   // bottom
+    { Side::NZ,    4, {{1,0,0},{0,0,0},{0,1,0},{1,1,0}} },   // tall back
+    { Side::Inner, 4, {{0,0,1},{1,0,1},{1,1,0},{0,1,0}} },   // ramp surface
+    { Side::PX,    3, {{1,0,1},{1,0,0},{1,1,0}} },           // right triangle
+    { Side::NX,    3, {{0,0,0},{0,0,1},{0,1,0}} },           // left triangle
 };
 
 glm::vec3 VoxelColor(VoxelId id) {
@@ -49,6 +69,88 @@ void AddFace(MeshData& mesh, const glm::vec3& pos, const Face& f, const glm::vec
 }
 
 
+std::span<const ShapePoly> PolysFor(VoxelShape shape) {
+    switch (shape) {
+        case VoxelShape::SLOPE: return SLOPE_POLYS;
+        case VoxelShape::CUBE: return CUBE_POLYS;
+        default:
+            return CUBE_POLYS;
+    }
+}
+
+glm::ivec3 SideDir(Side s) {
+    static const glm::ivec3 dirs[6] = {
+        { 1, 0, 0}, {-1, 0, 0},
+        { 0, 1, 0}, { 0,-1, 0},
+        { 0, 0, 1}, { 0, 0,-1},
+    };
+    return dirs[static_cast<int>(s)];
+}
+
+Side Opposite(Side s) {
+    return static_cast<Side>(static_cast<int>(s) ^ 1);   // PX<->NX, PY<->NY, PZ<->NZ
+}
+
+glm::vec3 RotationPoint(glm::vec3 p, int turns) {
+    for (int i = 0; i < turns; ++i) p = {p.z, p.y, 1.0f - p.x};
+    return p;
+}
+
+Side RotateSide(Side s, int turns) {
+    for (int i = 0; i < turns; ++i) {
+        switch (s) {
+            case Side::PX: s = Side::NZ; break;
+            case Side::NZ: s = Side::NX; break;
+            case Side::NX: s = Side::PZ; break;
+            case Side::PZ: s = Side::PX; break;
+            default: break;              // PY, NY and Inner don't change
+        }
+    }
+    return s;
+}
+
+bool CoversSide(ShapeState s, Side side) {
+    switch (s.shape) {
+        case VoxelShape::SLOPE: {
+            const Side local = RotateSide(side, (4 - s.rotation) % 4);
+            return local == Side::NY || local == Side::NZ;
+        }
+        case VoxelShape::CUBE:
+        default:                return true;
+    }
+}
+bool IsHiddenBy(const World& world, glm::ivec3 pos, Side side) {
+    if (world.GetVoxel(pos.x, pos.y, pos.z) == AIR) return false;
+    return CoversSide(world.GetShape(pos.x, pos.y, pos.z), side);
+}
+
+void AddPolygon(MeshData& mesh, const glm::vec3& pos, const ShapePoly& p, const glm::vec3& color) {
+    const auto base = static_cast<std::uint32_t>(mesh.vertices.size());
+
+    // Normal from the first three corners (they're anticlockwise, so it points outward)
+    const glm::vec3 normal = glm::normalize(glm::cross(p.v[1] - p.v[0], p.v[2] - p.v[0]));
+
+    for (int i = 0; i < p.count; ++i)
+        mesh.vertices.push_back({pos + p.v[i], normal, color});
+
+    // Triangle 0,1,2; a quad adds a second triangle 0,2,3
+    mesh.indices.push_back(base + 0);
+    mesh.indices.push_back(base + 1);
+    mesh.indices.push_back(base + 2);
+    if (p.count == 4) {
+        mesh.indices.push_back(base + 0);
+        mesh.indices.push_back(base + 2);
+        mesh.indices.push_back(base + 3);
+    }
+}
+
+MeshData Mesher::BuildShapeMesh(VoxelShape shape, const glm::vec3& color) const {
+    MeshData mesh;
+    for (const ShapePoly& p : PolysFor(shape)) {
+        AddPolygon(mesh, glm::vec3(0.0f), p, color);
+    }
+    return mesh;
+}
 
 MeshData Mesher::BuildChunkMesh(const World& world, ChunkCoord coord) const {
     MeshData mesh;
@@ -68,17 +170,19 @@ MeshData Mesher::BuildChunkMesh(const World& world, ChunkCoord coord) const {
                     continue; // Skip empty voxels
                 }
 
-                const glm::vec3 pos(static_cast<float>(x), static_cast<float>(y), static_cast<float>(z));
+                const ShapeState shape = chunk->GetShape(x,y,z);
+                const glm::vec3 pos(x,y,z);
+                const glm::ivec3 cell(origin.x + x, origin.y + y, origin.z + z);   // world, for neighbours
                 const glm::vec3 color = VoxelColor(id);
 
-                for (const Face& f : FACES) {
-                    const int wx = origin.x + x + f.nx;
-                    const int wy = origin.y + y + f.ny;
-                    const int wz = origin.z + z + f.nz;
-
-                    if (world.GetVoxel(wx, wy, wz) == AIR) {
-                        AddFace(mesh, pos, f, color);
-                    }
+                for (ShapePoly p : PolysFor(shape.shape)) {        // a copy, not const&
+                    p.side = RotateSide(p.side, shape.rotation);
+                    for (int i = 0; i < p.count; ++i) p.v[i] = RotationPoint(p.v[i], shape.rotation);
+                    if (p.side != Side::Inner &&
+                        IsHiddenBy(world, cell + SideDir(p.side), Opposite(p.side))) {
+                        continue;
+                        }
+                    AddPolygon(mesh, pos, p, color);
                 }
             }
         }

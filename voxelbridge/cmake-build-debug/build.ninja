@@ -269,28 +269,6 @@ build CMakeFiles\VoxelBridge.dir\src\Voxel\World.cpp.obj: CXX_COMPILER__VoxelBri
   TARGET_SUPPORT_DIR = CMakeFiles\VoxelBridge.dir
   dyndep = CMakeFiles/VoxelBridge.dir/CXX.dd
 
-build CMakeFiles\VoxelBridge.dir\src\Voxel\Voxeltests.cpp.obj.ddi: CXX_SCAN__VoxelBridge_Debug C$:\Users\anton\CLionProjects\voxelbridge\src\Voxel\Voxeltests.cpp || cmake_object_order_depends_target_VoxelBridge
-  DEFINES = -DGLFW_DLL -D_MBCS
-  DEP_FILE = CMakeFiles\VoxelBridge.dir\src\Voxel\Voxeltests.cpp.obj.ddi.d
-  DYNDEP_INTERMEDIATE_FILE = CMakeFiles\VoxelBridge.dir\src\Voxel\Voxeltests.cpp.obj.ddi
-  FLAGS = /DWIN32 /D_WINDOWS /EHsc /Ob0 /Od -std:c++20 -MDd -RTC1 -Zi
-  INCLUDES = -external:IC:\Users\anton\CLionProjects\voxelbridge\vcpkg\installed\x64-windows\include -external:W0
-  OBJ_FILE = CMakeFiles\VoxelBridge.dir\src\Voxel\Voxeltests.cpp.obj
-  PREPROCESSED_OUTPUT_FILE = CMakeFiles\VoxelBridge.dir\src\Voxel\Voxeltests.cpp.obj.ddi.i
-
-build CMakeFiles\VoxelBridge.dir\src\Voxel\Voxeltests.cpp.obj: CXX_COMPILER__VoxelBridge_scanned_Debug C$:\Users\anton\CLionProjects\voxelbridge\src\Voxel\Voxeltests.cpp | CMakeFiles\VoxelBridge.dir\src\Voxel\Voxeltests.cpp.obj.modmap || cmake_object_order_depends_target_VoxelBridge CMakeFiles\VoxelBridge.dir\CXX.dd
-  CONFIG = Debug
-  DEFINES = -DGLFW_DLL -D_MBCS
-  DYNDEP_MODULE_MAP_FILE = CMakeFiles\VoxelBridge.dir\src\Voxel\Voxeltests.cpp.obj.modmap
-  FLAGS = /DWIN32 /D_WINDOWS /EHsc /Ob0 /Od -std:c++20 -MDd -RTC1 -Zi
-  INCLUDES = -external:IC:\Users\anton\CLionProjects\voxelbridge\vcpkg\installed\x64-windows\include -external:W0
-  OBJECT_DIR = CMakeFiles\VoxelBridge.dir
-  OBJECT_FILE_DIR = CMakeFiles\VoxelBridge.dir\src\Voxel
-  TARGET_COMPILE_PDB = CMakeFiles\VoxelBridge.dir\
-  TARGET_PDB = VoxelBridge.pdb
-  TARGET_SUPPORT_DIR = CMakeFiles\VoxelBridge.dir
-  dyndep = CMakeFiles/VoxelBridge.dir/CXX.dd
-
 build CMakeFiles\VoxelBridge.dir\src\Voxel\Mesher.cpp.obj.ddi: CXX_SCAN__VoxelBridge_Debug C$:\Users\anton\CLionProjects\voxelbridge\src\Voxel\Mesher.cpp || cmake_object_order_depends_target_VoxelBridge
   DEFINES = -DGLFW_DLL -D_MBCS
   DEP_FILE = CMakeFiles\VoxelBridge.dir\src\Voxel\Mesher.cpp.obj.ddi.d
@@ -313,7 +291,7 @@ build CMakeFiles\VoxelBridge.dir\src\Voxel\Mesher.cpp.obj: CXX_COMPILER__VoxelBr
   TARGET_SUPPORT_DIR = CMakeFiles\VoxelBridge.dir
   dyndep = CMakeFiles/VoxelBridge.dir/CXX.dd
 
-build CMakeFiles\VoxelBridge.dir\CXX.dd | CMakeFiles\VoxelBridge.dir\CXXModules.json CMakeFiles\VoxelBridge.dir\src\main.cpp.obj.modmap CMakeFiles\VoxelBridge.dir\src\ImGUI\ImGuiWrapper.cpp.obj.modmap CMakeFiles\VoxelBridge.dir\src\Core\Application.cpp.obj.modmap CMakeFiles\VoxelBridge.dir\src\Core\Window.cpp.obj.modmap CMakeFiles\VoxelBridge.dir\src\Gfx\Shader.cpp.obj.modmap CMakeFiles\VoxelBridge.dir\src\Gfx\Renderer.cpp.obj.modmap CMakeFiles\VoxelBridge.dir\src\Gfx\Mesh.cpp.obj.modmap CMakeFiles\VoxelBridge.dir\src\Editor\Picking.cpp.obj.modmap CMakeFiles\VoxelBridge.dir\src\Voxel\Chunk.cpp.obj.modmap CMakeFiles\VoxelBridge.dir\src\Voxel\World.cpp.obj.modmap CMakeFiles\VoxelBridge.dir\src\Voxel\Voxeltests.cpp.obj.modmap CMakeFiles\VoxelBridge.dir\src\Voxel\Mesher.cpp.obj.modmap: CXX_DYNDEP__VoxelBridge_Debug CMakeFiles\VoxelBridge.dir\src\main.cpp.obj.ddi CMakeFiles\VoxelBridge.dir\src\ImGUI\ImGuiWrapper.cpp.obj.ddi CMakeFiles\VoxelBridge.dir\src\Core\Application.cpp.obj.ddi CMakeFiles\VoxelBridge.dir\src\Core\Window.cpp.obj.ddi CMakeFiles\VoxelBridge.dir\src\Gfx\Shader.cpp.obj.ddi CMakeFiles\VoxelBridge.dir\src\Gfx\Renderer.cpp.obj.ddi CMakeFiles\VoxelBridge.dir\src\Gfx\Mesh.cpp.obj.ddi CMakeFiles\VoxelBridge.dir\src\Editor\Picking.cpp.obj.ddi CMakeFiles\VoxelBridge.dir\src\Voxel\Chunk.cpp.obj.ddi CMakeFiles\VoxelBridge.dir\src\Voxel\World.cpp.obj.ddi CMakeFiles\VoxelBridge.dir\src\Voxel\Voxeltests.cpp.obj.ddi CMakeFiles\VoxelBridge.dir\src\Voxel\Mesher.cpp.obj.ddi | C$:\Users\anton\CLionProjects\voxelbridge\cmake-build-debug\CMakeFiles\VoxelBridge.dir\CXXDependInfo.json
+build CMakeFiles\VoxelBridge.dir\CXX.dd | CMakeFiles\VoxelBridge.dir\CXXModules.json CMakeFiles\VoxelBridge.dir\src\main.cpp.obj.modmap CMakeFiles\VoxelBridge.dir\src\ImGUI\ImGuiWrapper.cpp.obj.modmap CMakeFiles\VoxelBridge.dir\src\Core\Application.cpp.obj.modmap CMakeFiles\VoxelBridge.dir\src\Core\Window.cpp.obj.modmap CMakeFiles\VoxelBridge.dir\src\Gfx\Shader.cpp.obj.modmap CMakeFiles\VoxelBridge.dir\src\Gfx\Renderer.cpp.obj.modmap CMakeFiles\VoxelBridge.dir\src\Gfx\Mesh.cpp.obj.modmap CMakeFiles\VoxelBridge.dir\src\Editor\Picking.cpp.obj.modmap CMakeFiles\VoxelBridge.dir\src\Voxel\Chunk.cpp.obj.modmap CMakeFiles\VoxelBridge.dir\src\Voxel\World.cpp.obj.modmap CMakeFiles\VoxelBridge.dir\src\Voxel\Mesher.cpp.obj.modmap: CXX_DYNDEP__VoxelBridge_Debug CMakeFiles\VoxelBridge.dir\src\main.cpp.obj.ddi CMakeFiles\VoxelBridge.dir\src\ImGUI\ImGuiWrapper.cpp.obj.ddi CMakeFiles\VoxelBridge.dir\src\Core\Application.cpp.obj.ddi CMakeFiles\VoxelBridge.dir\src\Core\Window.cpp.obj.ddi CMakeFiles\VoxelBridge.dir\src\Gfx\Shader.cpp.obj.ddi CMakeFiles\VoxelBridge.dir\src\Gfx\Renderer.cpp.obj.ddi CMakeFiles\VoxelBridge.dir\src\Gfx\Mesh.cpp.obj.ddi CMakeFiles\VoxelBridge.dir\src\Editor\Picking.cpp.obj.ddi CMakeFiles\VoxelBridge.dir\src\Voxel\Chunk.cpp.obj.ddi CMakeFiles\VoxelBridge.dir\src\Voxel\World.cpp.obj.ddi CMakeFiles\VoxelBridge.dir\src\Voxel\Mesher.cpp.obj.ddi | C$:\Users\anton\CLionProjects\voxelbridge\cmake-build-debug\CMakeFiles\VoxelBridge.dir\CXXDependInfo.json
 
 
 # =============================================================================
@@ -323,7 +301,7 @@ build CMakeFiles\VoxelBridge.dir\CXX.dd | CMakeFiles\VoxelBridge.dir\CXXModules.
 #############################################
 # Link the executable VoxelBridge.exe
 
-build VoxelBridge.exe: CXX_EXECUTABLE_LINKER__VoxelBridge_Debug CMakeFiles\VoxelBridge.dir\src\main.cpp.obj CMakeFiles\VoxelBridge.dir\src\ImGUI\ImGuiWrapper.cpp.obj CMakeFiles\VoxelBridge.dir\src\Core\Application.cpp.obj CMakeFiles\VoxelBridge.dir\src\Core\Window.cpp.obj CMakeFiles\VoxelBridge.dir\src\Gfx\Shader.cpp.obj CMakeFiles\VoxelBridge.dir\src\Gfx\Renderer.cpp.obj CMakeFiles\VoxelBridge.dir\src\Gfx\Mesh.cpp.obj CMakeFiles\VoxelBridge.dir\src\Editor\Picking.cpp.obj CMakeFiles\VoxelBridge.dir\src\Voxel\Chunk.cpp.obj CMakeFiles\VoxelBridge.dir\src\Voxel\World.cpp.obj CMakeFiles\VoxelBridge.dir\src\Voxel\Voxeltests.cpp.obj CMakeFiles\VoxelBridge.dir\src\Voxel\Mesher.cpp.obj | C$:\Users\anton\CLionProjects\voxelbridge\vcpkg\installed\x64-windows\debug\lib\glfw3dll.lib C$:\Users\anton\CLionProjects\voxelbridge\vcpkg\installed\x64-windows\debug\lib\glad.lib C$:\Users\anton\CLionProjects\voxelbridge\vcpkg\installed\x64-windows\debug\lib\glm.lib C$:\Users\anton\CLionProjects\voxelbridge\vcpkg\installed\x64-windows\debug\lib\imguid.lib
+build VoxelBridge.exe: CXX_EXECUTABLE_LINKER__VoxelBridge_Debug CMakeFiles\VoxelBridge.dir\src\main.cpp.obj CMakeFiles\VoxelBridge.dir\src\ImGUI\ImGuiWrapper.cpp.obj CMakeFiles\VoxelBridge.dir\src\Core\Application.cpp.obj CMakeFiles\VoxelBridge.dir\src\Core\Window.cpp.obj CMakeFiles\VoxelBridge.dir\src\Gfx\Shader.cpp.obj CMakeFiles\VoxelBridge.dir\src\Gfx\Renderer.cpp.obj CMakeFiles\VoxelBridge.dir\src\Gfx\Mesh.cpp.obj CMakeFiles\VoxelBridge.dir\src\Editor\Picking.cpp.obj CMakeFiles\VoxelBridge.dir\src\Voxel\Chunk.cpp.obj CMakeFiles\VoxelBridge.dir\src\Voxel\World.cpp.obj CMakeFiles\VoxelBridge.dir\src\Voxel\Mesher.cpp.obj | C$:\Users\anton\CLionProjects\voxelbridge\vcpkg\installed\x64-windows\debug\lib\glfw3dll.lib C$:\Users\anton\CLionProjects\voxelbridge\vcpkg\installed\x64-windows\debug\lib\glad.lib C$:\Users\anton\CLionProjects\voxelbridge\vcpkg\installed\x64-windows\debug\lib\glm.lib C$:\Users\anton\CLionProjects\voxelbridge\vcpkg\installed\x64-windows\debug\lib\imguid.lib
   CONFIG = Debug
   FLAGS = /DWIN32 /D_WINDOWS /EHsc /Ob0 /Od -MDd -RTC1 -Zi
   LINK_FLAGS = /debug /INCREMENTAL /subsystem:console

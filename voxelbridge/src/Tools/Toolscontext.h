@@ -12,6 +12,7 @@ struct ToolInput {
     bool leftDown = false;
     bool leftReleased = false;
     bool canInteract = false;
+    bool rotatePressed = false;
 };
 
 struct ToolContext {
@@ -24,6 +25,7 @@ struct ToolContext {
 struct ToolPreview {
     bool visible = false;
     glm::ivec3 min{0}, max{0};
+    ShapeState shape{};
 };
 
 #endif //VOXELBRIDGE_TOOLSCONTEXT_H
