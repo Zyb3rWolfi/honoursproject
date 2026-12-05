@@ -46,7 +46,7 @@ public:
         return m_Active ? m_Active->GetPreview(ctx) : ToolPreview{};
     }
 
-    void OnImGui() {
+    void OnImGui(ToolContext& tools) {
         ImGui::Begin("Tools");
         for (auto& t : m_Tools) {
             if (ImGui::Selectable(t->Name(), t.get() == m_Active)) {
@@ -55,7 +55,7 @@ public:
         }
         if (m_Active) {
             ImGui::SeparatorText(m_Active->Name());
-            m_Active->OnImGuiOptions();
+            m_Active->OnImGuiOptions(tools);
         }
         ImGui::End();
     }

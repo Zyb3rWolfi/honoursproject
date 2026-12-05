@@ -18,7 +18,7 @@ public:
         if (context.input.rotatePressed) m_Rotation = static_cast<std::uint8_t>((m_Rotation + 1) % 4);
         if (context.input.canInteract && context.input.leftPressed && context.pick.hit) {
             const glm::ivec3 c = context.pick.PlaceCell();
-            context.level.AddBrush(Brush{ .min = c, .max = c,
+            context.level.AddBrush(Brush{ .origin = c,
                                           .shape = ShapeState{m_VoxelShape, m_Rotation},
                                           .material = m_VoxelId });
         }
@@ -31,7 +31,7 @@ public:
 
     }
 
-    void OnImGuiOptions() override {
+    void OnImGuiOptions(ToolContext& ctx) override{
         int id = m_VoxelId;
         if (ImGui::SliderInt("Voxel ID", &id, 1, 255)) m_VoxelId = static_cast<VoxelId>(id);
 

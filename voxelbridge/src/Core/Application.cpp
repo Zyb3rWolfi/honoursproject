@@ -21,7 +21,7 @@ Application::Application() : m_Window(WindowConfig{}), m_Level(m_World) {
         throw std::runtime_error("Failed to initialize ImGui");
 
     // Seed one 1x1x1 brush so there is something to click on at startup.
-    m_Level.AddBrush(Brush{ .min = {0, 0, 0}, .max = {0, 0, 0}, .material = 1 });
+    m_Level.AddBrush(Brush{ .origin = {0, 0, 0}, .material = 1 });
 
     for (std::size_t i = 0; i < m_ghosts.size(); ++i) {
         const MeshData data = m_Mesher.BuildShapeMesh(static_cast<VoxelShape>(i), glm::vec3(0.7f));
@@ -172,7 +172,9 @@ void Application::OnImGui() {
         totalVoxels += static_cast<std::size_t>(chunk.FilledCount());
     }
 
-    m_Tools.OnImGui();
+    ToolContext ctx{m_World, m_Level, m_Pick, m_ToolInput, 0.0f};
+    m_Tools.OnImGui(ctx);
+
     if (m_ShowDemoWindow) {
         ImGui::Begin("Debug Menu", &m_ShowDemoWindow);
         ImGui::Text("Application average %.1f FPS", ImGui::GetIO().Framerate);
@@ -206,10 +208,11 @@ void Application::OnImGui() {
             ImGui::PushID(static_cast<int>(b.id));
             if (ImGui::SmallButton("Delete")) toDelete = b.id;
             ImGui::SameLine();
+            const glm::ivec3 lo = b.Min(), hi = b.Max();
             ImGui::Text("#%u %s (%d,%d,%d)-(%d,%d,%d)",
                         b.id, b.subtract ? "SUB" : "ADD",
-                        b.min.x, b.min.y, b.min.z,
-                        b.max.x, b.max.y, b.max.z);
+                        lo.x, lo.y, lo.z,
+                        hi.x, hi.y, hi.z);
             ImGui::PopID();
         }
         if (toDelete != 0) m_Level.RemoveBrush(toDelete);

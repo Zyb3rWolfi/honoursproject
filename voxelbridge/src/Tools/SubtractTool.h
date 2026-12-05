@@ -18,8 +18,9 @@ public:
         if (!ctx.pick.hit || !ctx.input.canInteract) return;
         if (ctx.input.leftPressed)  { m_Start = ctx.pick.PlaceCell(); m_Dragging = true; }
         if (ctx.input.leftReleased && m_Dragging) {
-            auto [mn, mx] = Bounds(m_Start, ctx.pick.PlaceCell());
-            ctx.level.AddBrush(Brush{ .min = mn, .max = mx, .subtract = true });
+            Brush b = Brush::FromCorners(m_Start, ctx.pick.PlaceCell());
+            b.subtract = true;
+            ctx.level.AddBrush(b);
             m_Dragging = false;
         }
 

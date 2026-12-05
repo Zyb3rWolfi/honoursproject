@@ -20,6 +20,8 @@ public:
     bool RemoveBrush(std::uint32_t id);          // false if no brush has that id
     const Brush* FindBrush(std::uint32_t id) const;
 
+    std::uint32_t BrushAt(const glm::ivec3& cell) const;
+    bool UpdateBrush(std::uint32_t id, const Brush& brush);
     const std::vector<Brush>& Brushes() const { return m_Brushes; }
 
 private:

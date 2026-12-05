@@ -18,7 +18,7 @@ public:
 
     virtual void OnUpdate(ToolContext& context) = 0;
     virtual ToolPreview GetPreview(const ToolContext& context) const {return{};}
-    virtual void OnImGuiOptions() {}
+    virtual void OnImGuiOptions(ToolContext& context) {}
 };
 
 #endif //VOXELBRIDGE_TOOL_H
