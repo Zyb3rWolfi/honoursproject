@@ -13,15 +13,15 @@
 #include "../Editor/Picking.h"
 #include "../Tools/AddTool.h"
 #include "../Tools/BoxTool.h"
+#include "../Tools/SelectTool.h"
 #include "../Tools/SubtractTool.h"
 
-Application::Application() : m_Window(WindowConfig{}) {
+Application::Application() : m_Window(WindowConfig{}), m_Level(m_World) {
     if (!m_Gui.Init(m_Window.Handle(), "#version 330"))
         throw std::runtime_error("Failed to initialize ImGui");
 
-    // Seed one 1x1x1 voxel so the voxel pipeline is visible before editing is added.
-    m_World.SetVoxel(0, 0, 0, 1, ShapeState{VoxelShape::CUBE, 2});
-    ShapeState c = m_World.GetShape(0,1,0);
+    // Seed one 1x1x1 brush so there is something to click on at startup.
+    m_Level.AddBrush(Brush{ .min = {0, 0, 0}, .max = {0, 0, 0}, .material = 1 });
 
     for (std::size_t i = 0; i < m_ghosts.size(); ++i) {
         const MeshData data = m_Mesher.BuildShapeMesh(static_cast<VoxelShape>(i), glm::vec3(0.7f));
@@ -31,6 +31,7 @@ Application::Application() : m_Window(WindowConfig{}) {
     m_Tools.Register<AddTool>();
     m_Tools.Register<SubtractTool>();
     m_Tools.Register<BoxTool>();
+    m_Tools.Register<SelectTool>();
 }
 
 void Application::Run() {
@@ -111,7 +112,7 @@ void Application::OnUpdate(float dt) {
     m_ToolInput.rotatePressed = rotateDown && !m_WasRotateDown && !io.WantCaptureKeyboard;
     m_WasRotateDown = rotateDown;
 
-    ToolContext context{m_World, m_Pick, m_ToolInput, 0.0f};
+    ToolContext context{m_World, m_Level, m_Pick, m_ToolInput, dt};
     m_Tools.OnUpdate(context);
 }
 
@@ -146,7 +147,7 @@ void Application::OnRender() {
         m_Renderer.SubmitLines(m_grid);
     }
 
-    ToolContext ctx{m_World, m_Pick, m_ToolInput, 0.0f};
+    ToolContext ctx{m_World, m_Level, m_Pick, m_ToolInput, 0.0f};
     ToolPreview p = m_Tools.GetPreview(ctx);
 
     if (m_ShowHit && p.visible && !m_WasLooking) {
@@ -196,6 +197,23 @@ void Application::OnImGui() {
                                   coord.x, coord.y, coord.z, chunk.FilledCount());
             }
         }
+
+        ImGui::SeparatorText("Brushes");
+        ImGui::Text("Count: %zu", m_Level.Brushes().size());
+
+        std::uint32_t toDelete = 0;   // 0 = nothing; ids start at 1
+        for (const Brush& b : m_Level.Brushes()) {
+            ImGui::PushID(static_cast<int>(b.id));
+            if (ImGui::SmallButton("Delete")) toDelete = b.id;
+            ImGui::SameLine();
+            ImGui::Text("#%u %s (%d,%d,%d)-(%d,%d,%d)",
+                        b.id, b.subtract ? "SUB" : "ADD",
+                        b.min.x, b.min.y, b.min.z,
+                        b.max.x, b.max.y, b.max.z);
+            ImGui::PopID();
+        }
+        if (toDelete != 0) m_Level.RemoveBrush(toDelete);
+
         ImGui::End();
     }
 

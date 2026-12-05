@@ -46,6 +46,9 @@ add_executable(VoxelBridge src/main.cpp
         src/Tools/ToolManager.h
         src/Tools/BoxTool.h
         src/Tools/ButtonHelper.h
+        src/Level/Brush.h
+        src/Level/Level.cpp
+        src/Level/Level.h
 )
 
 target_link_libraries(VoxelBridge PRIVATE

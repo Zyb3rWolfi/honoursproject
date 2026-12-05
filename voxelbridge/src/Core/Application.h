@@ -19,6 +19,7 @@
 #include "../Gfx/Camera.h"
 #include "../Gfx/Mesh.h"
 #include "../Gfx/Renderer.h"
+#include "../Level/Level.h"
 #include "../Tools/ToolManager.h"
 
 class Application {
@@ -52,6 +53,7 @@ private:
     Mesh m_highlighted = Mesh::CreateSquareOutline(glm::vec3(255));
     std::array<Mesh, static_cast<std::size_t>(VoxelShape::Count)> m_ghosts;   // one per VoxelShape
     World m_World;
+    Level m_Level;
     Mesher m_Mesher;
     std::unordered_map<ChunkCoord, Mesh> m_ChunkMeshes;
     bool m_ShowGrid = true;

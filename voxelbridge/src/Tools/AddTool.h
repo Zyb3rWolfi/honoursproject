@@ -18,7 +18,9 @@ public:
         if (context.input.rotatePressed) m_Rotation = static_cast<std::uint8_t>((m_Rotation + 1) % 4);
         if (context.input.canInteract && context.input.leftPressed && context.pick.hit) {
             const glm::ivec3 c = context.pick.PlaceCell();
-            context.world.SetVoxel(c.x, c.y, c.z, m_VoxelId, ShapeState{m_VoxelShape, m_Rotation});
+            context.level.AddBrush(Brush{ .min = c, .max = c,
+                                          .shape = ShapeState{m_VoxelShape, m_Rotation},
+                                          .material = m_VoxelId });
         }
     }
 

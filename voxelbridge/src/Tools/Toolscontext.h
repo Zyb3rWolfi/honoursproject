@@ -6,6 +6,7 @@
 #define VOXELBRIDGE_TOOLSCONTEXT_H
 #include "../Editor/PickResult.h"
 #include "../Voxel/World.h"
+#include "../Level/Level.h"
 
 struct ToolInput {
     bool leftPressed = false;
@@ -17,6 +18,7 @@ struct ToolInput {
 
 struct ToolContext {
     World& world;
+    Level& level;
     const PickResult& pick;
     const ToolInput& input;
     float dt;

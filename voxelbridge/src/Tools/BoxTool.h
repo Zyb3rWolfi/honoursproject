@@ -19,10 +19,7 @@ public:
         if (ctx.input.leftPressed)  { m_Start = ctx.pick.PlaceCell(); m_Dragging = true; }
         if (ctx.input.leftReleased && m_Dragging) {
             auto [mn, mx] = Bounds(m_Start, ctx.pick.PlaceCell());
-            for (int x = mn.x; x <= mx.x; ++x)
-                for (int y = mn.y; y <= mx.y; ++y)
-                    for (int z = mn.z; z <= mx.z; ++z)
-                        ctx.world.SetVoxel(x, y, z, 1, ShapeState{VoxelShape::CUBE, 2});
+            ctx.level.AddBrush(Brush{ .min = mn, .max = mx, .material = 1 });
             m_Dragging = false;
         }
     }
